@@ -1,0 +1,130 @@
+@import url('font.css');
+.event_banner{
+    background-image: url('/qutba/public/resources/event.png');
+    background-position: inherit;
+    background-repeat: no-repeat;
+    background-size: cover;
+    text-align: center;
+    width: 100%;
+    height: 400px;
+    padding-top: 100px;
+    font-family: "Roboto Slab", serif;
+    color: #f8d36b;
+}
+
+.event_banner h1{
+    font-size: 6rem;
+}
+
+.event_banner p{
+    font-size: 2rem;
+}
+
+.event_content{
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+.add_events .btn{
+    background-color: white !important;
+    color: #131E3A !important;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px;
+}
+
+.add_events .btn:hover{
+    background-color: #131E3A !important;
+    color: white !important;
+    transition-duration: .2s;
+}
+
+.btn{
+    background-color: white !important;
+    color: #131E3A !important;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px; 
+    border: 1px solid #131E3A !important;
+}
+
+.btn:hover{
+    background-color: #131E3A !important;
+    color: white !important;
+    transition-duration: .2s;
+}
+
+
+.event_card {
+    height: 450px;
+    text-align: center;
+    margin-top: 30px !important;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(11, 3, 80, 0.15);
+    transition: 0.3s;
+    width: 20%;
+    float: left;
+    margin: auto;
+}
+
+.event_card:hover {
+    transform: translateY(-5px);
+}
+
+.event_card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.event_details {
+    padding: 15px;
+}
+
+.event_details h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.event_date,
+.event_time,
+.event_location {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+.event_description {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #444;
+}
+
+.no_event_msg {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 18px;
+    color: #555;
+}
+
+
+.event_card a{
+    background-color: white !important;
+    text-decoration: none;
+    color: #131E3A !important;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 15px; 
+    border: 1px solid #131E3A !important;
+    margin-right: 15px;
+    padding: 5px 15px;
+}
+
+.event_card a:hover{
+    background-color: #131E3A !important;
+    color: white !important;
+    transition-duration: .2s;
+}

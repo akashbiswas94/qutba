@@ -1,0 +1,37 @@
+@import url('font.css');
+.navbar{
+    background-color: #131E3A !important;
+    color: white !important;
+      font-family: "Roboto Slab", serif;
+}
+.navbar-brand {
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  font-weight: 500;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  color: white !important;
+}
+
+.nav-link:hover {
+  color: #f8d36b !important; /* Optional golden highlight */
+}
+
+.dropdown-menu{
+    background-color: #131E3A !important;
+}
+
+.dropdown-menu a{
+    color: white !important;
+}
+
+.dropdown-menu a:hover{
+    background-color: #131E3A !important;
+    color: #f8d36b !important;;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1) !important; /* makes the icon white */
+}

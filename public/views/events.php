@@ -115,7 +115,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <img src="<?= $imagePath ?>" alt="Event Banner">
 
                         <h3><?= $row['title'] ?></h3>
-                        <p><?= $row['description'] ?></p>
                         <p><strong>Date:</strong> <?= $row['event_date'] ?></p>
                         <p><strong>Time:</strong> <?= $row['event_time'] ?></p>
                         <p><strong>Location:</strong> <?= $row['location'] ?></p>

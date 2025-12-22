@@ -1,0 +1,56 @@
+@import url('font.css');
+
+body{
+   font-family: "Roboto Slab", serif !important;   
+}
+
+.btn{
+    background-color: white !important;
+    color: #131E3A !important;
+    border: 2px solid #131E3A !important ;
+}
+
+.btn:hover{
+    background-color: #131E3A !important;
+    color: white !important;
+    transition-duration: .2s;
+}
+
+.card-header button:hover {
+    background-color: #f8f9fa;
+    
+}
+
+.card-header button:hover small{
+    color: white !important;
+    transition-duration: .2s;
+}
+
+.gallery-img {
+    transition: transform 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.03);
+}
+
+.card-header{
+    background-color: #131E3A !important;
+    color: white !important;
+}
+
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+}

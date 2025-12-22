@@ -42,11 +42,11 @@ if (session_status() === PHP_SESSION_NONE) {
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="#">About Us</a>
+              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/about_us.php">About Us</a>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="#">Events</a>
+              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/events.php">Events</a>
             </li>
 
             <!-- Dropdown -->
@@ -55,14 +55,13 @@ if (session_status() === PHP_SESSION_NONE) {
                 Resources
               </a>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">Student Guide</a></li>
-                <li><a class="dropdown-item" href="#">FAQ</a></li>
-                <li><a class="dropdown-item" href="#">Support Services</a></li>
+                <li><a class="dropdown-item" href="<?php echo rtrim($directory, '/'); ?>/public/views/faq.php">FAQ</a></li>
+                <li><a class="dropdown-item" href="<?php echo rtrim($directory, '/'); ?>/public/views/support_service.php">Support Services</a></li>
               </ul>
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="#">Gallery</a>
+              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/gallery.php">Gallery</a>
             </li>
 
             <li class="nav-item">
@@ -81,12 +80,11 @@ if (session_status() === PHP_SESSION_NONE) {
                 Admin Tools
               </a>
               <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">Members</a></li>
                 <li><a class="dropdown-item" href="<?php echo rtrim($directory, '/'); ?>/public/views/events.php">Events</a></li>
-                <li><a class="dropdown-item" href="#">Committee & Members</a></li>
+                <li><a class="dropdown-item" href="<?php echo rtrim($directory, '/'); ?>/public/views/member.php">Committee & Members</a></li>
                 <li><a class="dropdown-item" href="#">Reports</a></li>
-                <li><a class="dropdown-item" href="#">Gallery Management</a></li>
-                <li><a class="dropdown-item" href="#">Add FAQ</a></li>
+                <li><a class="dropdown-item" href="<?php echo rtrim($directory, '/'); ?>/public/views/gallery.php">Gallery Management</a></li>
+                <li><a class="dropdown-item" href="<?php echo rtrim($directory, '/'); ?>/public/views/faq.php">Add FAQ</a></li>
                 <li><a class="dropdown-item" href="#">Payments</a></li>
               </ul>
             </li>

@@ -59,5 +59,113 @@ class TaskController{
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function getAllMembers(){
+        $sql = "SELECT * FROM qutba_user ORDER BY user_type ASC";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function updateMember($id, $name, $email, $contact, $status, $userType)
+    {
+        $sql = "UPDATE qutba_user 
+                SET full_name = :name,
+                    email = :email,
+                    contact = :contact,
+                    status = :status,
+                    user_type = :user_type
+                WHERE qut_id = :qut_id";
+
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            ':name'      => $name,
+            ':email'     => $email,
+            ':contact'   => $contact,
+            ':status'    => $status,
+            ':user_type' => $userType,
+            ':qut_id'        => $id
+        ]);
+    }
+        /* ================= GET ALL FAQs ================= */
+    public function getAllFaqs() {
+        $stmt = $this->db->prepare(
+            "SELECT * FROM faqs WHERE status = 1 ORDER BY sl DESC"
+        );
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /* ================= ADD FAQ ================= */
+    public function addFaq($question, $answer) {
+        $stmt = $this->db->prepare(
+            "INSERT INTO faqs (question, answer,status) VALUES (:q, :a, :s)"
+        );
+        return $stmt->execute([
+            ':q' => $question,
+            ':a' => $answer,
+            ':s' => 1
+        ]);
+    }
+
+    public function getGalleryByEvent($event_id)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT * FROM gallery WHERE event_id = :event_id ORDER BY uploaded_at DESC"
+        );
+
+        $stmt->execute([
+            ':event_id' => $event_id
+        ]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function uploadGalleryImage($data, $files)
+    {
+        if (empty($data['event_id']) || empty($files['name'][0])) {
+            return false;
+        }
+
+        $uploadDir = __DIR__ . '/../public/uploads/gallery/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
+        $allowed = ['jpg', 'jpeg', 'png', 'webp'];
+
+        foreach ($files['name'] as $key => $name) {
+
+            if ($files['error'][$key] !== 0) {
+                continue;
+            }
+
+            $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+            if (!in_array($ext, $allowed)) {
+                continue;
+            }
+
+            $imageName = time() . '_' . uniqid() . '.' . $ext;
+            $targetPath = $uploadDir . $imageName;
+
+            if (move_uploaded_file($files['tmp_name'][$key], $targetPath)) {
+
+                $stmt = $this->db->prepare(
+                    "INSERT INTO gallery (event_id, image_path)
+                    VALUES (:event_id, :image)"
+                );
+
+                $stmt->execute([
+                    ':event_id' => $data['event_id'],
+                    ':image'    => $imageName
+                ]);
+            }
+        }
+
+        return true;
+    }
+
 }
+
+
 

@@ -1,0 +1,64 @@
+@import url('font.css');
+
+body{
+    font-style: "Roboto Slab", serif;
+}
+.about_us{
+    text-align: center;
+    margin: auto;
+    height: 270px;
+    font-family: "Roboto Slab", serif;
+    padding-top: 30px;
+}
+
+.about_us img{
+    width: 100px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.row{
+    height: 400px;
+}
+.row .col img{
+    width: 300px;
+    height: auto;
+    border-radius: 15px;
+}
+
+.row .col{
+    text-align: center;
+    font-family: "Roboto Slab", serif;
+}
+
+.row .col h1{
+    font-size: 55px;
+    padding: 10px 0;
+}
+
+.row .col p{
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.vision{
+    margin-top: 80px;
+}
+
+.vision p{
+    margin-bottom: 0;
+}
+
+.leaderboard{
+    font-size: 55px; 
+    font-family: "Roboto Slab", serif;
+}
+.propic{
+    width: 150px !important;
+    height: 150px !important;
+    border-radius: 50% !important;
+}
+
+.col-md-3 h3, p {
+    font-family: "Roboto Slab", serif;
+}

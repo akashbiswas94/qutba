@@ -33,7 +33,7 @@ $event= new TaskController();
         </div>
     </div>
     <div class="events">
-        <h1>Our Upcoming Events</h1>
+        <h1>Theres Always Something Happening at QUTBA</h1>
         <div class="event_content">
             <?php
             $allEvents = $event->getAllEvents();

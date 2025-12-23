@@ -105,7 +105,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/events.php">Events</a>
               </li>            
               <li class="nav-item">
-                <a class="nav-link" href="#">Gallery</a>
+                <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/gallery.php">Gallery</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#">My Events</a>

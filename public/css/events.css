@@ -1,4 +1,7 @@
 @import url('font.css');
+body{
+   font-family: "Roboto Slab", serif !important; 
+}
 .event_banner{
     background-image: url('/qutba/public/resources/event.png');
     background-position: inherit;
@@ -136,6 +139,7 @@
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
     margin-bottom: 25px;
+    height: 500px !important;
 }
 
 .event_card img {

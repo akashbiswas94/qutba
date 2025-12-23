@@ -89,9 +89,12 @@
     margin: auto;
 }
 
+.event_car{
+    height: 500px !important;
+}
 .card {
     border-radius: 15px !important;
-    overflow: hidden; /
+    
 }
 
 .card-body a{

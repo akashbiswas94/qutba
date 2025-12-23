@@ -43,9 +43,7 @@ $event= new TaskController();
             ?>
                     <div class="event_card">
                         <img src="<?= $imagePath ?>" alt="Event Banner">
-
                         <h3><?= $row['title'] ?></h3>
-                        <p><?= $row['description'] ?></p>
                         <p><strong>Date:</strong> <?= $row['event_date'] ?></p>
                         <p><strong>Time:</strong> <?= $row['event_time'] ?></p>
                         <p><strong>Location:</strong> <?= $row['location'] ?></p>
@@ -56,7 +54,9 @@ $event= new TaskController();
                         <?php
                         }
                         else{
-                            echo "<a href=''>Register</a>";
+                            ?>
+                            <a href="<?php echo rtrim($directory, '/'); ?>/public/views/event_registration.php?event_id=<?= $row['sl'] ?>">Register</a>";
+                        <?php
                         }
                         ?>
                     </div>

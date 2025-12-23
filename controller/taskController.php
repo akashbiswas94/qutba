@@ -58,6 +58,11 @@ class TaskController{
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    public function getEventsById($id) {
+        $stmt = $this->db->prepare("SELECT * FROM events WHERE sl = :id LIMIT 1");
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 
     public function getAllMembers(){
         $sql = "SELECT * FROM qutba_user ORDER BY user_type ASC";

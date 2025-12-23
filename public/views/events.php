@@ -125,10 +125,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <?php
                         }
                         else{
-                            echo "<a href=''>Register</a>";
+                            ?>
+                            <a href="<?php echo rtrim($directory, '/'); ?>/public/views/event_registration.php?event_id=<?= $row['sl'] ?>">Register</a>";
+                        <?php
                         }
                         ?>
-
                     </div>
             <?php
                 }

@@ -87,7 +87,7 @@ function renderMemberCard($row, $directory) {
                 </p>
 
                 <?php if (isset($_SESSION['user_type']) && $_SESSION['user_type'] == '1') { ?>
-                    <a href="javascript:void(0)" class="btn btn-primary btn-sm editMemberBtn"
+                    <a href="javascript:void(0)" class="btn btn-sm editMemberBtn edit"
                        data-id="<?= (int)$row['qut_id'] ?>"
                        data-name="<?= htmlspecialchars($row['full_name'], ENT_QUOTES, 'UTF-8') ?>"
                        data-email="<?= htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8') ?>"
@@ -100,7 +100,7 @@ function renderMemberCard($row, $directory) {
                     </a>
 
 
-                    <a href="remove_member.php?id=<?= $row['qut_id'] ?>" class="btn btn-danger btn-sm"
+                    <a href="remove_member.php?id=<?= $row['qut_id'] ?>" class="btn btn-danger btn-sm remove"
                        onclick="return confirm('Remove this member permanently?');">
                        Remove
                     </a>

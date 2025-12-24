@@ -109,3 +109,133 @@
     color: white !important;
     transition-duration: .2s;
 }
+
+@media (max-width: 480px) {
+
+    /* HERO SECTION */
+    .home {
+        height: 60vh;
+        background-position: center;
+    }
+
+    .home_text h1 {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .home_text p {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* WELCOME SECTION */
+    .welcome {
+        flex-direction: column;
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    .content_welcome {
+        width: 100%;
+        margin: 0;
+        margin-bottom: 20px;
+        
+    }
+
+    .content_welcome img {
+        width: 180px;
+        height: auto;
+    }
+
+    /* EVENTS */
+    .events h1 {
+        font-size: 20px;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .event_content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .event_card {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+
+    .event_card img {
+        height: auto;
+    }
+
+    .event_card a {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+    }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+
+    .home {
+        height: 65vh;
+    }
+
+    .home_text h1 {
+        font-size: 26px;
+    }
+
+    .welcome {
+        flex-direction: column;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .content_welcome {
+        width: 100%;
+    }
+
+    .content_welcome img {
+        width: 220px;
+    }
+
+    .event_content {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .event_card {
+        width: 45%;
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .home {
+        height: 70vh;
+    }
+
+    .home_text h1 {
+        font-size: 32px;
+    }
+
+    .welcome {
+        padding: 40px;
+    }
+
+    .content_welcome {
+        width: 50%;
+    }
+
+    .event_card {
+        width: 30%;
+    }
+}
+@media (min-width: 1025px) {
+
+    .home {
+        height: 80vh;
+    }
+
+    .event_card {
+        width: 25%;
+    }
+}

@@ -197,3 +197,134 @@ body{
     background: #dc3545;
     color: white;
 }
+
+@media (max-width: 480px) {
+
+    /* EVENT BANNER */
+    .event_banner {
+        height: auto;
+        padding: 60px 15px;
+        background-position: center;
+    }
+
+    .event_banner h1 {
+        font-size: 2rem;
+        line-height: 1.3;
+    }
+
+    .event_banner p {
+        font-size: 1rem;
+    }
+
+    /* EVENT LISTING */
+    .event_content {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .event_card {
+        width: 100%;
+        float: none;
+        height: auto !important;
+        margin-right: 0 !important;
+    }
+
+    .event_card img {
+        height: 180px;
+    }
+
+    .event_card h3 {
+        font-size: 1.1rem;
+    }
+
+    .event_card p {
+        font-size: 0.9rem;
+    }
+
+    .event_card a {
+        display: inline-block;
+        margin: 8px 5px;
+        font-size: 0.85rem;
+    }
+
+    /* ADD EVENT BUTTON */
+    .add_events {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* EVENT DETAILS PAGE */
+    .card-img-top {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .sticky-top {
+        position: static !important;
+    }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+
+    .event_banner {
+        height: 300px;
+        padding-top: 80px;
+    }
+
+    .event_banner h1 {
+        font-size: 3rem;
+    }
+
+    .event_banner p {
+        font-size: 1.3rem;
+    }
+
+    .event_card {
+        width: 48%;
+        float: left;
+        height: auto !important;
+    }
+
+    .event_card img {
+        height: 200px;
+    }
+
+    .event_content {
+        padding: 15px;
+    }
+
+    /* DETAILS PAGE */
+    .sticky-top {
+        position: static !important;
+        margin-top: 30px;
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .event_banner h1 {
+        font-size: 4rem;
+    }
+
+    .event_banner p {
+        font-size: 1.6rem;
+    }
+
+    .event_card {
+        width: 31%;
+        height: auto !important;
+    }
+
+    .event_card img {
+        height: 210px;
+    }
+}
+@media (min-width: 1025px) {
+
+    .event_card {
+        width: 20%;
+        height: 500px !important;
+    }
+
+    .sticky-top {
+        position: sticky;
+    }
+}

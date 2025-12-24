@@ -52,6 +52,25 @@ class TaskController{
         }
     }
 
+    public function deleteEvent($id){
+            $id = (int) $_GET['event_id'];
+            $sql = "DELETE FROM events WHERE sl = :id";
+            $stmt = $this->db->prepare($sql);
+            if ($stmt->execute([':id' => $id])) {
+                $sql = "DELETE FROM gallery WHERE event_id = :id";
+                $stmt = $this->db->prepare($sql);
+                if ($stmt->execute([':id' => $id])){
+                return true;
+                }
+                else{
+                  return "Something went wrong! Could not delete event pictures.";  
+                }
+                
+            } else {
+                return "Something went wrong! Could not delete event.";
+            }
+    }
+
     public function getAllEvents() {
         $sql = "SELECT * FROM events ORDER BY event_date ASC";
         $stmt = $this->db->prepare($sql);
@@ -169,6 +188,29 @@ class TaskController{
 
         return true;
     }
+    public function getMyRegisteredEvents($userId)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT 
+                e.sl,
+                e.title,
+                e.description,
+                e.event_date,
+                e.event_time,
+                e.location,
+                e.banner_image,
+                r.attendees,
+                r.registered_at
+            FROM event_registrations r
+            JOIN events e ON e.sl = r.event_id
+            WHERE r.user_id = :uid
+            ORDER BY e.event_date ASC"
+        );
+
+        $stmt->execute([':uid' => $userId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
 
 }
 

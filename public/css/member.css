@@ -1,5 +1,10 @@
 @import url('font.css');
 
-.container{
-   font-family: "Roboto Slab", serif; 
+body{
+   font-family: "Roboto Slab", serif !important; 
+}
+
+.edit{
+   background-color: #131E3A !important;
+   color: white !important;
 }

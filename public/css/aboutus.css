@@ -62,3 +62,129 @@ body{
 .col-md-3 h3, p {
     font-family: "Roboto Slab", serif;
 }
+
+@media (max-width: 480px) {
+
+    .about_us {
+        height: auto;
+        padding: 20px 10px;
+    }
+
+    .about_us img {
+        width: 80px;
+    }
+
+    .about_us h1 {
+        font-size: 22px;
+    }
+
+    .about_us p {
+        font-size: 14px;
+    }
+
+    .row {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .row .col img {
+        width: 90%;
+    }
+
+    .row .col h1 {
+        font-size: 28px;
+    }
+
+    .row .col p {
+        font-size: 15px;
+        text-align: justify;
+    }
+
+    .vision {
+        margin-top: 40px;
+    }
+
+    .leaderboard h1 {
+        font-size: 30px;
+    }
+
+    .propic {
+        width: 120px !important;
+        height: 120px !important;
+    }
+
+    .col-md-3 h3 {
+        font-size: 16px;
+    }
+
+    .col-md-3 p {
+        font-size: 14px;
+    }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+
+    .about_us {
+        height: auto;
+        padding: 30px;
+    }
+
+    .about_us h1 {
+        font-size: 28px;
+    }
+
+    .row .col img {
+        width: 80%;
+    }
+
+    .row .col h1 {
+        font-size: 36px;
+    }
+
+    .row .col p {
+        font-size: 16px;
+    }
+
+    .leaderboard h1 {
+        font-size: 36px;
+    }
+
+    .propic {
+        width: 130px !important;
+        height: 130px !important;
+    }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .row {
+        height: auto;
+        padding: 40px 0;
+    }
+
+    .row .col h1 {
+        font-size: 44px;
+    }
+
+    .row .col p {
+        font-size: 17px;
+    }
+
+    .leaderboard h1 {
+        font-size: 44px;
+    }
+
+    .propic {
+        width: 140px !important;
+        height: 140px !important;
+    }
+}
+@media (min-width: 1025px) {
+
+    .row {
+        height: 400px;
+    }
+
+    .propic {
+        width: 150px !important;
+        height: 150px !important;
+    }
+}

@@ -70,6 +70,63 @@ class AuthController {
         }
     }
 
+    public function getMemberById($id)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT * FROM qutba_user WHERE qut_id = :id LIMIT 1"
+        );
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    public function changePassword($id, $current, $new, $confirm)
+    {
+        if ($new !== $confirm) {
+            return "New passwords do not match.";
+        }
+
+        if (strlen($new) < 6) {
+            return "Password must be at least 6 characters.";
+        }
+
+        // Get current password hash
+        $stmt = $this->db->prepare(
+            "SELECT password FROM qutba_user WHERE qut_id = :id"
+        );
+        $stmt->execute([':id' => $id]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$user || !password_verify($current, $user['password'])) {
+            return "Current password is incorrect.";
+        }
+
+        $newHash = password_hash($new, PASSWORD_DEFAULT);
+
+        $update = $this->db->prepare(
+            "UPDATE qutba_user SET password = :pwd WHERE qut_id = :id"
+        );
+
+        return $update->execute([
+            ':pwd' => $newHash,
+            ':id' => $id
+        ]);
+    }
+
+    public function updateOwnProfile($id, $name, $contact)
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE qutba_user
+            SET full_name = :name,
+                contact = :contact
+            WHERE qut_id = :id"
+        );
+
+        return $stmt->execute([
+            ':name' => $name,
+            ':contact' => $contact,
+            ':id' => $id
+        ]);
+    }
+
     public function checkLogin() {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();

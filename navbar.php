@@ -89,7 +89,7 @@ if (session_status() === PHP_SESSION_NONE) {
               </ul>
             </li>
               <li class="nav-item">
-              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/admin_dashboard.php"><?php echo $_SESSION['user_name']; ?></a>
+              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/dashboard.php"><?php echo $_SESSION['user_name']; ?></a>
               </li>
               <li class="nav-item">
               <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/logout.php">Logout</a>
@@ -108,13 +108,13 @@ if (session_status() === PHP_SESSION_NONE) {
                 <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/gallery.php">Gallery</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#">My Events</a>
+                <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/my_events.php">My Events</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#">Notifications</a>
               </li>
               <li class="nav-item">
-              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/member_dashboard.php"><?php echo $_SESSION['user_name']; ?></a>
+              <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/dashboard.php"><?php echo $_SESSION['user_name']; ?></a>
               </li>
               <li class="nav-item">
               <a class="nav-link" href="<?php echo rtrim($directory, '/'); ?>/public/views/logout.php">Logout</a>

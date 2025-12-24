@@ -23,6 +23,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 
+if(isset($_GET['command']) && $_GET['command']=='Delete'){
+    $id= $_GET['event_id'];
+    $result= $event->deleteEvent($id);
+        if ($result === true) {
+        echo "<script>alert('Event Deleted Successfully!');</script>";
+    } else {
+        echo "<script>alert('$result');</script>";
+    }
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -121,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <?php
                         if(isset($_SESSION['user_type']) && $_SESSION['user_type']=='1'){
                         ?>
-                        <a href="">Edit</a><a href="">Delete</a>
+                        <a href="">Edit</a><a href="<?php echo rtrim($directory, '/'); ?>/public/views/events.php?event_id=<?= $row['sl'] ?>&&command=Delete">Delete</a>
                         <?php
                         }
                         else{

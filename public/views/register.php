@@ -42,6 +42,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <input type="email" name="email" placeholder="Enter your email address" required><br>
             <input type="password" name="password" placeholder="Enter your password" required><br>
             <input type="hidden" name="user_type" value="2">
+            <div class="terms">
+                <input type="checkbox" class='check' id="agree" required>
+                <label for="agree">
+                    I agree to the 
+                    <a href="#" onclick="openTerms(event)">Terms & Conditions</a>
+                </label>
+            </div>
             <button type="submit">Register</button>
         </form>
         <?php if(!empty($message)): ?>
@@ -49,6 +56,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?php endif; ?>
         <p>Already a member of QUTBA?<a href="<?php echo rtrim($directory, '/'); ?>/public/views/login.php"> Login Now!</a></p>
     </div>
+<!-- Terms & Conditions Modal -->
+<div id="termsModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeTerms()">&times;</span>
+        <h2>Terms & Conditions</h2>
+        <p>
+            By registering with QUTBA, you agree to provide accurate information
+            and use the platform responsibly. Any misuse, false data, or violation
+            of university policies may result in account suspension.
+        </p>
+        <p>
+            Your personal information will be handled securely and will not be
+            shared without consent, except where required by law or university rules.
+        </p>
+        <button onclick="closeTerms()">I Understand</button>
+    </div>
+</div>
+<script>
+function openTerms(e) {
+    e.preventDefault();
+    document.getElementById("termsModal").style.display = "block";
+}
+
+function closeTerms() {
+    document.getElementById("termsModal").style.display = "none";
+}
+</script>
 
 </body>
 </html>
